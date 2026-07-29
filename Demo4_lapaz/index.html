@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Movilidad Urbana 3D en La Paz - Azure Maps & Deck.gl</title>
+
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="description" content="Visualización 3D de movilidad urbana y transporte público en La Paz, Bolivia con Azure Maps y Deck.gl WebGL." />
+    <meta name="keywords" content="Azure Maps, Deck.gl, 3D, WebGL, La Paz, Bolivia, Movilidad Urbana, Teleférico" />
+    <meta name="author" content="Moises Martin Condori Yujra" />
+
+    <!-- Referencias CSS y JS del SDK de Azure Maps v3 -->
+    <link href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.css" rel="stylesheet" />
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.js"></script>
+
+    <!-- Librería deck.gl (WebGL Framework) -->
+    <script src="https://unpkg.com/deck.gl@latest/dist.min.js"></script>
+
+    <!-- Estilos CSS locales -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="getMap()">
+
+    <!-- Contenedor principal donde se renderiza Azure Maps -->
+    <div id="map" onclick="toggleRotate()"></div>
+
+    <!-- Panel Flotante de Controles Interactivos -->
+    <div id="panel">
+        <h3 class="panel-title">Controles de Animación</h3>
+        <table>
+            <tbody>
+                <tr>
+                    <td>Velocidad:</td>
+                    <td>
+                        <form oninput="tspeed.value=AnimationSpeed.value">
+                            <input type="range" id="AnimationSpeed" value="5" min="1" max="10" step="1" onchange="setOptions()">
+                            <output name="tspeed" for="AnimationSpeed">5</output>
+                        </form>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Estela:</td>
+                    <td>
+                        <form oninput="tlength.value=TrailLength.value">
+                            <input type="range" id="TrailLength" value="200" min="50" max="400" step="10" onchange="setOptions()">
+                            <output name="tlength" for="TrailLength">200</output>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="legend-box">
+            <span class="legend-item"><span class="color-dot yellow"></span> Minibuses / Pumakatari</span>
+            <span class="legend-item"><span class="color-dot green"></span> Mi Teleférico</span>
+        </div>
+    </div>
+
+    <!-- Descripción / Leyenda explicativa -->
+    <fieldset class="info-fieldset">
+        <legend>Análisis de Movilidad Urbana en La Paz, Bolivia</legend>
+        <p>
+            Esta demo muestra la animación en tiempo real de flotas de transporte urbano (Minibuses, Pumakatari y Mi Teleférico) 
+            en la cuenca y laderas de <b>La Paz</b> utilizando la capa WebGL de 
+            <a href="https://deck.gl/" target="_blank">Deck.gl</a> sobre <b>Azure Maps</b> con relieve de terreno en 3D.
+        </p>
+    </fieldset>
+
+    <!-- Lógica JavaScript local -->
+    <script src="app.js"></script>
+</body>
+</html>

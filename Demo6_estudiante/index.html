@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Serverless Dashboard - Demo Estudiante</title>
+    <meta name="description" content="Dashboard demostrativo de servicios Serverless en Azure">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>Azure Serverless Dashboard</h1>
+            <p>Moises Martin Condori Yujra - Computación en la Nube</p>
+        </header>
+        
+        <main class="grid-container">
+            <!-- Azure Function Status -->
+            <section class="card widget">
+                <h2>Estado de Azure Functions</h2>
+                <div class="status-indicator">
+                    <div class="pulse online"></div>
+                    <span>Online (Funcionando)</span>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <h3>Invocaciones Hoy</h3>
+                        <p id="invocations-count">1,245</p>
+                    </div>
+                    <div class="metric">
+                        <h3>Tiempo de Respuesta Promedio</h3>
+                        <p id="response-time">120 ms</p>
+                    </div>
+                </div>
+                <button class="action-btn" id="btn-trigger-func">Disparar Función Manual</button>
+            </section>
+
+            <!-- Event Hub Simulation -->
+            <section class="card widget">
+                <h2>Streaming de Datos (Event Hubs)</h2>
+                <div class="event-log-container">
+                    <ul id="event-log" class="event-log">
+                        <li>[10:00:01] Evento recibido desde IoT Hub: Temp 25°C</li>
+                        <li>[10:00:05] Evento recibido desde IoT Hub: Temp 26°C</li>
+                    </ul>
+                </div>
+                <button class="action-btn" id="btn-simulate-event">Simular Nuevo Evento</button>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

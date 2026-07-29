@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Interactive Search Quickstart - Azure Maps Web SDK Samples</title>
+
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="description" content="This tutorial shows how to create an interactive search experience." />
+    <meta name="keywords" content="Microsoft maps, map, gis, API, SDK, services, module, tutorials, search, point of interest, POI" />
+    <meta name="author" content="Moises Martin Condori Yujra" />
+
+    <!-- Referencias CSS y JS de Azure Maps Web SDK -->
+    <link href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.css" rel="stylesheet" />
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.js"></script>
+
+    <!-- Módulo de Servicios de Azure Maps -->
+    <script src="https://atlas.microsoft.com/sdk/javascript/service/2/atlas-service.min.js"></script>
+
+    <!-- Estilos locales -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body onload="getMap()">
+    <div id="myMap"></div>
+
+    <div id="search">
+        <div class="search-input-box">
+            <div class="search-input-group">
+                <div class="search-icon" type="button"></div>
+                <input id="search-input" type="text" placeholder="Search">
+            </div>
+        </div>
+        <ul id="results-panel"></ul>
+    </div>
+
+    <!-- Lógica JavaScript local -->
+    <script src="app.js"></script>
+</body>
+
+</html>

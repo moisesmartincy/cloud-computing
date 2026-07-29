@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Yellow Cab vs Green Cab Trips in Manhattan - Azure Maps Web SDK Samples</title>
+
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="description" content="This sample creates a WebGL trips layer in Manhattan, NY using Deck.gl 3D framework for Azure Maps." />
+    <meta name="keywords" content="3D, Microsoft maps, map, gis, API, SDK, thematic, animation, deck.gl, webgl" />
+    <meta name="author" content="Moises Martin Condori Yujra" />
+
+    <!-- Referencias CSS y JS del SDK de Azure Maps -->
+    <link href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.css" rel="stylesheet" />
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.js"></script>
+
+    <!-- Librería deck.gl (WebGL Framework) -->
+    <script src="https://unpkg.com/deck.gl@latest/dist.min.js"></script>
+
+    <!-- Estilos locales -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="getMap()">
+
+    <!-- Contenedor principal del mapa -->
+    <div id="map" onclick="toggleRotate()"></div>
+
+    <!-- Panel Flotante de Controles -->
+    <div id="panel">
+        <table>
+            <tbody>
+                <tr>
+                    <td>Speed:</td>
+                    <td>
+                        <form oninput="tspeed.value=AnimationSpeed.value">
+                            <input type="range" id="AnimationSpeed" value="5" min="1" max="10" step="1" onchange="setOptions()">
+                            <output name="tspeed" for="AnimationSpeed">5</output>
+                        </form>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Length:</td>
+                    <td>
+                        <form oninput="tlength.value=TrailLength.value">
+                            <input type="range" id="TrailLength" value="180" min="0" max="180" step="1" onchange="setOptions()">
+                            <output name="tlength" for="TrailLength">180</output>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Leyenda / Descripción -->
+    <fieldset class="info-fieldset">
+        <legend>Yellow Cab vs Green Cab Trips in Manhattan</legend>
+        This sample creates a WebGL trips layer in Manhattan, NY using
+        <a href="https://deck.gl/" target="_blank">Deck.gl</a> 3D framework for Azure Maps.
+        Trips are taken from June 16, 2016 21:00 to 21:30.
+        <br />
+        Trip data source:
+        <a href="http://www.nyc.gov/html/tlc/html/about/trip_record_data.shtml" target="_blank">NYC Taxi & Limousine Commission Trip Records</a>.
+    </fieldset>
+
+    <!-- Lógica JavaScript local -->
+    <script src="app.js"></script>
+</body>
+</html>
